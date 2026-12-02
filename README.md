@@ -4,6 +4,10 @@
 
 **[打开在线分析仪](https://audio.myfastools.com/)** · [下载客户端](https://github.com/W-World-Labs/audio-science/releases/latest) · [上传分析 API](docs/openapi.json)
 
+![Audio Science 播放扫频音时的界面，中央显示彩色 3D 频谱，左下角显示音频波形。](docs/spectrum-preview.png)
+
+*浏览器运行截图。分析仪正在播放本地合成的扫频音。音高往返变化时，基频和谐波在 3D 频谱中留下起伏的轨迹。*
+
 [![GitHub Actions 构建状态](https://github.com/W-World-Labs/audio-science/actions/workflows/packages.yml/badge.svg?branch=main)](https://github.com/W-World-Labs/audio-science/actions/workflows/packages.yml)
 
 ## 第一次使用

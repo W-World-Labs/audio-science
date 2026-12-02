@@ -1,69 +1,69 @@
 # Audio Science
 
-**简体中文** · [English](README.en.md)
+[简体中文](README.zh-CN.md) · **English**
 
-在浏览器里看见声音的频率、强度和变化过程。对着麦克风哼一个音，观察主频怎样随音高移动；也可以打开一段录音，在同一段声音的波形、2D 瀑布图和 3D 声谱图之间切换。
+Explore how sound changes in frequency and intensity, right in your browser. Hum a note and watch its dominant frequency rise with your pitch, or open a recording and explore the same passage as a waveform, a 2D waterfall, and a 3D spectrum.
 
-**[打开在线分析仪](https://audio.myfastools.com/)** · [下载客户端](https://github.com/W-World-Labs/audio-science/releases/latest) · [上传分析 API](docs/openapi.json)
+**[Open the analyzer](https://audio.myfastools.com/)** · [Download a client](https://github.com/W-World-Labs/audio-science/releases/latest) · [Upload analysis API](docs/openapi.json)
 
-![分析仪播放扫频音时，起伏的 3D 频谱切换为显示同一段历史的 2D 瀑布图。](docs/spectrum-demo.gif)
+![The running analyzer switches from a 3D spectrum to a 2D waterfall while a local frequency sweep continues playing.](docs/spectrum-demo.gif)
 
-*浏览器实录。同一段合成扫频音持续播放，先看 3D 频谱中的峰，再看它们在 2D 瀑布图中留下的轨迹。* [查看静态截图](docs/spectrum-preview.png)
+*Recorded in the browser. Follow the peaks in the 3D spectrum, then watch their paths in the 2D waterfall as the same synthesized sweep continues playing.* [View the still image](docs/spectrum-preview.png)
 
-[![GitHub Actions 构建状态](https://github.com/W-World-Labs/audio-science/actions/workflows/packages.yml/badge.svg?branch=main)](https://github.com/W-World-Labs/audio-science/actions/workflows/packages.yml)
+[![GitHub Actions build status](https://github.com/W-World-Labs/audio-science/actions/workflows/packages.yml/badge.svg?branch=main)](https://github.com/W-World-Labs/audio-science/actions/workflows/packages.yml)
 
-## 第一次使用
+## Try it
 
-1. 打开在线分析仪，选择「麦克风」，点击「开始采集」并允许浏览器使用麦克风。
-2. 持续哼一个音，再慢慢提高音调。观察主频读数，并切换到 2D 瀑布图或 3D 声谱图，比较同一段频谱历史。
-3. 想分析已有录音时，把输入源切换到「音频文件」，选择本地文件即可。
+1. Open the analyzer, choose the microphone (麦克风), and select **开始采集** to start capture. Allow microphone access when your browser asks.
+2. Hum a steady note and slowly raise your pitch. Watch the dominant frequency and switch between the 2D and 3D views to compare the same spectral history.
+3. To explore a recording, switch the input to **音频文件** and choose a local audio file.
 
-麦克风采集、录音回放和本地文件分析都在浏览器内完成。只有在「上传分析」中选择文件并点击「开始分析」，才会把该文件发送到服务器。麦克风需要 HTTPS 或本机 localhost。
+Microphone capture, recording playback, and local file analysis run in your browser. A file is sent to the server only when you select it under **上传分析** (upload analysis) and click **开始分析** (start analysis). Microphone access requires HTTPS or localhost.
 
-## 客户端下载
+## Downloads
 
-各客户端均通过 HTTPS 加载在线分析仪，需要联网。下列链接指向最新 Release。
+Each client opens the online analyzer over HTTPS and requires an internet connection. These links point to the latest release.
 
-| 平台 | 下载 | 安装要求 |
+| Platform | Download | Installation |
 | --- | --- | --- |
-| Windows | [安装器 EXE](https://github.com/W-World-Labs/audio-science/releases/latest/download/AudioScience-Windows-Setup.exe) | 需要 Microsoft Edge。安装后从开始菜单打开；安装器未使用 Authenticode 签名。 |
-| Android 8.0+ | [签名 APK](https://github.com/W-World-Labs/audio-science/releases/latest/download/AudioScience-Android.apk) | 下载后安装。已安装旧调试版的设备需留意签名不同。 |
-| iPhone / iPad | [主屏幕 Web Clip](https://github.com/W-World-Labs/audio-science/releases/latest/download/AudioScience-iOS.mobileconfig) | 用 Safari 下载，在「设置」中安装描述文件，再从主屏幕打开。 |
-| iOS 16+ 原生客户端 | [供自行签名的 IPA](https://github.com/W-World-Labs/audio-science/releases/latest/download/AudioScience-iOS-resign.ipa) | 安装前需使用自己的 Apple 证书和匹配设备的描述文件重新签名。 |
+| Windows | [Setup EXE](https://github.com/W-World-Labs/audio-science/releases/latest/download/AudioScience-Windows-Setup.exe) | Requires Microsoft Edge. Run the installer and open Audio Science from Start. The installer is unsigned. |
+| Android 8.0+ | [Signed APK](https://github.com/W-World-Labs/audio-science/releases/latest/download/AudioScience-Android.apk) | Download and install the APK. Earlier debug builds use a different signing certificate. |
+| iPhone / iPad | [Home Screen Web Clip](https://github.com/W-World-Labs/audio-science/releases/latest/download/AudioScience-iOS.mobileconfig) | Download in Safari, install the profile in Settings, then open Audio Science from the Home Screen. |
+| Native iOS client, iOS 16+ | [IPA for re-signing](https://github.com/W-World-Labs/audio-science/releases/latest/download/AudioScience-iOS-resign.ipa) | Re-sign with your Apple certificate and a provisioning profile that covers your device before installing. |
 
-[安装与校验说明](deploy/installers.md) · [下载 SHA-256 校验和](https://github.com/W-World-Labs/audio-science/releases/latest/download/SHA256SUMS)
+[Installation and verification guide (Chinese)](deploy/installers.md) · [SHA-256 checksums](https://github.com/W-World-Labs/audio-science/releases/latest/download/SHA256SUMS)
 
-## 分析能力
+## What you can measure
 
-| 输入 | 可以观察或导出的内容 |
+| Input | What you get |
 | --- | --- |
-| 麦克风 | 实时波形、频谱、主频和估计音高。支持录音回放、频段预设，以及用语音、敲击或扫频估计输入链路的有效频段。 |
-| 本地音频文件 | 播放时查看频谱随时间的变化，在 2D 和 3D 视图中查看同一段历史。 |
-| 外部 FFT 设备 | 通过 WebSocket、HTTP 轮询或支持 Web Serial 的浏览器接收频谱帧，可随帧提供采样率和标签。 |
-| 上传分析 | FFmpeg 解码 WAV、MP3、FLAC、OGG、M4A、WebM 等格式，输出 RMS、峰值 dBFS、峰均比、主频、波形和声谱图，可下载 JSON。单文件最多 25 MiB、60 秒，处理结束后删除临时文件。 |
+| Microphone | Live waveform, spectrum, dominant frequency, and estimated pitch. Record and replay audio, select frequency bands, or estimate your input chain’s usable range with speech, taps, or a sweep. |
+| Local audio file | Inspect the spectrum during playback. The 2D and 3D views share the same history. |
+| External FFT device | Receive spectral frames over WebSocket, HTTP polling, or Web Serial in supported browsers. Frames can include a sample rate and label. |
+| Upload analysis | FFmpeg decodes WAV, MP3, FLAC, OGG, M4A, WebM, and other supported formats. Export RMS, peak dBFS, crest factor, dominant frequency, waveform, and spectrogram as JSON. The limit is 25 MiB and 60 seconds per file. Temporary files are deleted after processing. |
 
-**如何读数**　实时频谱中的 0–255 表示相对强度。上传报告中的 dBFS 以数字满刻度为参考。测量环境声压级（dB SPL）需要经过标定的设备；复杂和弦或强谐波也可能让音高估计落在泛音上。
+**Reading the scales.** The live spectrum shows relative intensity from 0 to 255. Uploaded reports use dBFS, referenced to digital full scale. Measuring environmental sound pressure in dB SPL requires calibrated equipment. For chords or sounds with strong harmonics, the pitch estimate can land on an overtone.
 
 <details>
-<summary>采样、设备协议与 API 限制</summary>
+<summary>Sampling, device protocols, and API limits</summary>
 
-- 实时频谱根据数据源采样率和 FFT 长度绘制，最高显示到 Nyquist 频率。采集最多每秒更新 30 次，历史长度以帧计。切换频段、刻度、FFT 长度或历史长度会重新开始显示历史。
-- 外部 FFT 帧支持 `frequencyData`、`bins`、`data`、`values` 或 `spectrum` 字段。HTTP 请求和 WebSocket 建连超时均为 8 秒。HTTP 连续失败三次后停止轮询。串口每行一个 JSON 对象，单帧缓冲上限为 1 MiB。
-- 上传分析将首个音轨混合为 48 kHz 单声道，使用 4096 点 Hann 窗，均匀选取最多 240 帧，按 256 个频率组绘制声谱。很短的瞬态可能落在采样间隔内，反相立体声也可能在混音时抵消。
-- API 最多同时处理 2 个任务，每个 IP 每分钟最多 8 次。读取元数据超时为 5 秒，解码超时为 20 秒。完整字段见 [OpenAPI 契约](docs/openapi.json)。
+- The live spectrum uses the source sample rate and FFT length, up to the Nyquist frequency. Capture updates up to 30 times per second. History is measured in frames and resets when you change the band, scale, FFT length, or history length.
+- Device frames accept the fields `frequencyData`, `bins`, `data`, `values`, or `spectrum`. HTTP requests and WebSocket connection attempts time out after 8 seconds. HTTP polling stops after three consecutive failures. Serial input accepts one JSON object per line with a 1 MiB frame buffer limit.
+- Upload analysis mixes the first audio track down to 48 kHz mono. It uses a 4096-point Hann window, samples up to 240 evenly spaced frames, and displays 256 frequency groups. Brief transients can fall between frames, and stereo signals in opposite phase can cancel during mixing.
+- The API handles two concurrent jobs and up to eight requests per IP per minute. Metadata reads time out after 5 seconds and decoding after 20 seconds. See the [OpenAPI specification](docs/openapi.json).
 
 </details>
 
-## 本地开发
+## Local development
 
-使用 Node.js 22.18+。前端基于 React、TypeScript、Vite 和 Three.js。在项目根目录运行以下命令，然后打开 Vite 输出的本机地址。
+Use Node.js 22.18 or later. The frontend uses React, TypeScript, Vite, and Three.js. From the project root, run the following commands and open the local URL printed by Vite.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-要使用上传分析，先安装 FFmpeg 并确认 `ffmpeg`、`ffprobe` 均在 PATH 中，再在第二个终端运行 `npm run start:api`。Vite 会把 `/api` 请求代理到本机后端。
+For upload analysis, install FFmpeg with both `ffmpeg` and `ffprobe` on your PATH. Run `npm run start:api` in a second terminal. Vite proxies `/api` requests to the local backend.
 
 ```bash
 npm run lint
@@ -71,14 +71,14 @@ npm test
 npm run build
 ```
 
-构建后可使用已安装的 Playwright 和 Chromium 运行 `npm run test:browser`。若 Playwright 安装在其他目录，通过 `PLAYWRIGHT_MODULE` 指定其 `index.mjs` 路径。
+After building, run `npm run test:browser` with Playwright and Chromium installed. If Playwright is installed elsewhere, set `PLAYWRIGHT_MODULE` to its `index.mjs` path.
 
-## 构建与部署
+## Build and deploy
 
-- **部署网站与 API**　静态文件、反向代理、systemd 单元及可选遥测配置见[自行部署指南](deploy/README.md)。
-- **打包网站和 Android 下载入口**　按[元数据示例](deploy/android-release.json)填写 APK 信息，将本地 APK 和元数据路径分别传入 `AUDIO_SCIENCE_ANDROID_APK`、`AUDIO_SCIENCE_ANDROID_RELEASE`，再运行 `npm run build:release`。脚本校验 APK 的 SHA-256，并生成含许可证和校验清单的网站包。
-- **构建客户端**　Android 工具链和真机验收步骤见 [Android 开发指南](android/README.md)。维护者可在 main 分支手动运行 [Build installers](https://github.com/W-World-Labs/audio-science/actions/workflows/packages.yml)，选择 `publish`，按 Android 的 `versionName` 发布三个平台的安装包。
+- **Host the website and API.** The [deployment guide (Chinese)](deploy/README.md) covers static files, reverse proxying, the systemd unit, and optional telemetry.
+- **Package the website with an Android download.** Fill in the [APK metadata](deploy/android-release.json), set `AUDIO_SCIENCE_ANDROID_APK` and `AUDIO_SCIENCE_ANDROID_RELEASE` to the local APK and metadata paths, then run `npm run build:release`. The script checks the APK’s SHA-256 and includes licenses and checksums in the website package.
+- **Build the clients.** The [Android guide (Chinese)](android/README.md) covers the toolchain and device checks. Maintainers can run [Build installers](https://github.com/W-World-Labs/audio-science/actions/workflows/packages.yml) on main and select `publish` to release all three platforms using the Android `versionName`.
 
-## 许可证
+## License
 
-项目源码使用 [MIT 许可证](LICENSE)。npm 依赖、Gradle Wrapper 与 FFmpeg 的许可说明见[第三方声明](THIRD_PARTY_NOTICES.md)。
+The project source is available under the [MIT License](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for npm dependencies, the Gradle Wrapper, and FFmpeg.

@@ -63,3 +63,7 @@ npm run build:release
 ```
 
 脚本校验 APK SHA-256，复制锁定 React、React DOM、Scheduler、Three.js 的完整许可证及项目通知，再生成 `.release/SHA256SUMS`。缺少输入或不匹配会失败；Android 签名、实际浏览器/设备、编译产物的最终许可闭包和生产激活均需另行验收。FFmpeg 的编解码配置和 LGPL/GPL 等义务独立于项目 MIT 许可。
+
+## 客户端安装包
+
+从 [GitHub Releases](https://github.com/W-World-Labs/audio-science/releases) 下载 Windows、iOS 和 Android 客户端。各平台的安装及签名要求见[安装说明](deploy/installers.md)。维护者在 main 分支手动运行 Build installers 并勾选 publish 后，GitHub Actions 使用 Android versionName 创建同版本 Release。

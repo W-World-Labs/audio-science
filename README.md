@@ -1,12 +1,14 @@
 # Audio Science
 
+**简体中文** · [English](README.en.md)
+
 在浏览器里看见声音的频率、强度和变化过程。对着麦克风哼一个音，观察主频怎样随音高移动；也可以打开一段录音，在同一段声音的波形、2D 瀑布图和 3D 声谱图之间切换。
 
 **[打开在线分析仪](https://audio.myfastools.com/)** · [下载客户端](https://github.com/W-World-Labs/audio-science/releases/latest) · [上传分析 API](docs/openapi.json)
 
-![Audio Science 播放扫频音时的界面，中央显示彩色 3D 频谱，左下角显示音频波形。](docs/spectrum-preview.png)
+![分析仪播放扫频音时，起伏的 3D 频谱切换为显示同一段历史的 2D 瀑布图。](docs/spectrum-demo.gif)
 
-*浏览器运行截图。分析仪正在播放本地合成的扫频音。音高往返变化时，基频和谐波在 3D 频谱中留下起伏的轨迹。*
+*浏览器实录。同一段合成扫频音持续播放，先看 3D 频谱中的峰，再看它们在 2D 瀑布图中留下的轨迹。* [查看静态截图](docs/spectrum-preview.png)
 
 [![GitHub Actions 构建状态](https://github.com/W-World-Labs/audio-science/actions/workflows/packages.yml/badge.svg?branch=main)](https://github.com/W-World-Labs/audio-science/actions/workflows/packages.yml)
 

@@ -33,6 +33,6 @@ write(Path(out) / "AudioScience-iOS.mobileconfig", dict(
     PayloadDescription="Add the Audio Science web analyzer to your Home Screen.", PayloadContent=[clip]))
 PY
 plutil -lint "$app/Info.plist" "$out/AudioScience-iOS.mobileconfig"
-lipo -verify_arch arm64 "$app/AudioScience"
+lipo "$app/AudioScience" -verify_arch arm64
 (cd "$work" && zip -qr "$out/AudioScience-iOS-resign.ipa" Payload)
 unzip -tq "$out/AudioScience-iOS-resign.ipa"

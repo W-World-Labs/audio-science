@@ -1,0 +1,32 @@
+[Unit]
+Description=Audio Science upload analysis API
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+WorkingDirectory=/opt/audio-science/current
+ExecStart=/usr/bin/node /opt/audio-science/current/server/server.mjs
+Environment=NODE_ENV=production
+Environment=PORT=55531
+Environment=TMPDIR=/tmp
+EnvironmentFile=/opt/audio-science/current/release.env
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+MemoryMax=512M
+TasksMax=64
+CPUQuota=200%
+TimeoutStopSec=30
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

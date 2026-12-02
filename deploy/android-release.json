@@ -1,0 +1,10 @@
+{
+  "filename": "AudioScience-0.1.0-debug.apk",
+  "url": "/downloads/AudioScience-0.1.0-debug.apk",
+  "sha256": "REPLACE_WITH_REVIEWED_CI_APK_SHA256",
+  "git_sha": "REPLACE_WITH_PUBLIC_ANDROID_SOURCE_SHA",
+  "ci_run_id": "REPLACE_WITH_PUBLIC_CI_RUN_ID",
+  "version": "0.1.0",
+  "signing": "debug",
+  "min_android": "8.0"
+}

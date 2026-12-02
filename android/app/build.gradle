@@ -1,0 +1,21 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.myfastools.audio'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.myfastools.audio'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '0.1.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    if (System.getenv('AUDIO_SCIENCE_DEBUG_KEYSTORE')) {
+        signingConfigs.debug.storeFile = file(System.getenv('AUDIO_SCIENCE_DEBUG_KEYSTORE'))
+    }
+}
